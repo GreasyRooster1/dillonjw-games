@@ -10,16 +10,7 @@ function Home(props) {
         <Background />
         <Box className={styles.main} p="4">
             <Grid className={styles.gameGrid} direction="row" columns={{initial:"3",sm:"4",md:"5",xl:"7"}} gap="4" wrap="wrap">
-                <GameCard/>
-                <GameCard/>
-                <GameCard/>
-                <GameCard/>
-                <GameCard/>
-                <GameCard/>
-                <GameCard/>
-                <GameCard/>
-                <GameCard/>
-                <GameCard/>
+                <GameCard title={"Bloons"}/>
             </Grid>
         </Box>
         </>
