@@ -10,6 +10,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 app.use(session({
     secret: process.env.SESSION_SECRET || "dev-only-secret",
     resave: false,
@@ -36,7 +37,7 @@ async function sendDevHtml(file, req, res) {
 
 // ---------- Public: login page and login API ----------
 app.get("/login", (req, res) => {
-    if (req.session.userId) return res.redirect("/");
+    if (req.session.userId) return res.redirect("/home");
     if (!isProd) return sendDevHtml("login.html", req, res);
     res.sendFile(path.join(__dirname, "dist/login/login.html"));
 });
