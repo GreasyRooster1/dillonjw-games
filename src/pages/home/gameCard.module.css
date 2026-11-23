@@ -1,0 +1,6 @@
+.card{
+    min-width: 160px;
+    min-height: 240px;
+    aspect-ratio: 2/3;
+    width:10%;
+}
