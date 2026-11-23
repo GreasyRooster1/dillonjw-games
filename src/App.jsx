@@ -5,14 +5,14 @@ import viteLogo from './assets/vite.svg'
 import './App.css'
 import {BrowserRouter, Route, Routes} from "react-router";
 import Login from "./login/Login.jsx";
+import Home from "./pages/home/Home.jsx";
 
 function App() {
 
   return (
       <BrowserRouter>
           <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/login" element={<Login />} />
+              <Route path="/home" element={<Home />} />
           </Routes>
       </BrowserRouter>
   )
