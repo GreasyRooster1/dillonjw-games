@@ -1,6 +1,6 @@
 import React from 'react';
 import Background from "../../login/Background.jsx";
-import {Card, Flex} from "@radix-ui/themes";
+import {Box, Card, Flex, Grid} from "@radix-ui/themes";
 import styles from "./home.module.css";
 import GameCard from "./GameCard.jsx";
 
@@ -8,11 +8,20 @@ function Home(props) {
     return (
         <>
         <Background />
-        <div className={styles.main}>
-            <Flex className={styles.gameGrid} direction="row" gap="3" wrap="wrap">
+        <Box className={styles.main} p="4">
+            <Grid className={styles.gameGrid} direction="row" columns={{initial:"3",sm:"4",md:"5",xl:"7"}} gap="4" wrap="wrap">
                 <GameCard/>
-            </Flex>
-        </div>
+                <GameCard/>
+                <GameCard/>
+                <GameCard/>
+                <GameCard/>
+                <GameCard/>
+                <GameCard/>
+                <GameCard/>
+                <GameCard/>
+                <GameCard/>
+            </Grid>
+        </Box>
         </>
     );
 }
