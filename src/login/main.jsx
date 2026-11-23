@@ -7,7 +7,7 @@ import './main.css'
 
 createRoot(document.getElementById('root')).render(
     <StrictMode>
-        <Theme>
+        <Theme accentColor="ruby" grayColor="mauve" panelBackground="translucent" appearance="dark">
             <Login />
         </Theme>
     </StrictMode>,
