@@ -1,8 +1,14 @@
 import React from 'react';
+import Background from "../../login/Background.jsx";
 
 function Home(props) {
     return (
-        <div></div>
+        <>
+        <Background />
+        <div>
+
+        </div>
+        </>
     );
 }
 
