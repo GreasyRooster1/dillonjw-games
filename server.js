@@ -45,12 +45,12 @@ if (isProd) {
 }
 
 app.post("/api/login", async (req, res) => {
-    const user = await checkCredentials(req.body.email, req.body.password);
+    const user = await checkCredentials(req.body.username, req.body.password);
     if (!user) return res.sendStatus(401);
     req.session.regenerate(err => {
         if (err) return res.sendStatus(500);
         req.session.userId = user.id;
-        res.sendStatus(204);
+        res.redirect(303, '/home');
     });
 });
 
@@ -81,6 +81,6 @@ if (!isProd) {
 app.listen(3000, () => console.log("http://localhost:3000"));
 
 // Replace with a real lookup; hash passwords with argon2 or bcrypt.
-async function checkCredentials(email, password) {
-    return email === "me@example.com" && password === "change-me" ? { id: 1 } : null;
+async function checkCredentials(username, password) {
+    return username === "test" && password === "change-me" ? { id: 1 } : null;
 }
