@@ -5,12 +5,14 @@ import Background from "./Background.jsx";
 
 function Login(props) {
     return (
+        <>
+        <Background />
         <div className={styles.main}>
-            <Background />
-            <Card>
+            <Card className={styles.card}>
 
             </Card>
         </div>
+        </>
     );
 }
 

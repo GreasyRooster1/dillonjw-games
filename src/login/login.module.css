@@ -5,4 +5,14 @@
     align-items: center;
     justify-content: center;
     flex-direction: column;
+    position:absolute;
+    top:0;
+    left:0;
+}
+
+.card{
+    display: flex;
+    flex-direction: column;
+    min-width: 480px;
+    min-height: 520px;
 }
