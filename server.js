@@ -68,7 +68,7 @@ app.use((req, res, next) => {
 });
 
 app.get("/api/me", (req, res) => res.json({ id: req.session.userId }));
-// app.use("/api", apiRouter);
+
 
 // ---------- The main React app ----------
 if (!isProd) {
