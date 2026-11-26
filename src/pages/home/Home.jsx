@@ -7,6 +7,13 @@ import bloons from "/src/assets/bloons1.png"
 
 function Home(props) {
 
+    const [games,setGames] = React.useState(null);
+
+    useEffect(() => {
+        fetch('/api/games/').then(async r => {
+            setGames(await r.json());
+        })
+    }, []);
 
     return (
         <>
@@ -24,15 +31,10 @@ function Home(props) {
                     </Flex>
                     <Separator my="6" size="4" />
                     <Grid className={styles.gameGrid} direction="row" columns={{initial:"3",sm:"4",md:"4",xl:"6"}} gap="4">
-                        <GameCard title={"Bloons"} img={bloons}/>
-                        <GameCard title={"Bloons"} img={bloons}/>
-                        <GameCard title={"Bloons"} img={bloons}/>
-                        <GameCard title={"Bloons"} img={bloons}/>
-                        <GameCard title={"Bloons"} img={bloons}/>
-                        <GameCard title={"Bloons"} img={bloons}/>
-                        <GameCard title={"Bloons"} img={bloons}/>
-                        <GameCard title={"Bloons"} img={bloons}/>
-                        <GameCard title={"Bloons"} img={bloons}/>
+                        {games&&
+                            games.map((game,index) =>(<GameCard key={index} title={game.name} img={game.img}/>))
+
+                        }
                     </Grid>
                 </Flex>
             </Flex>
