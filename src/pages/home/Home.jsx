@@ -23,7 +23,8 @@ function Home(props) {
         <Box className={styles.main}>
             <Flex direction="row">
                 <Card className={styles.nav}>
-                    <Flex direction="column" gap="1">
+                    <Text weight="bold" size="5" align="center" style={{width:"100%"}} as="div" mb="4">All Games</Text>
+                    <Flex direction="column">
                         {games&&
                             games.map((game,index) =>(
                                 <GameItem key={index} name={game.name} img={game.img}/>

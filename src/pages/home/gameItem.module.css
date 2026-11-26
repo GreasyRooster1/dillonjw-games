@@ -1,4 +1,11 @@
+.item:hover{
+    text-decoration: underline;
+    font-weight: bold;
+    background: rgba(255, 255, 255, 0.05);
+}
+
 .item{
+    border-radius: 10px;
 }
 
 .img{
