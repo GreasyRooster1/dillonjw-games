@@ -20,7 +20,7 @@ db.exec(`
   ON CONFLICT DO NOTHING;
 `);
 
-const findUser = db.prepare('SELECT * FROM users WHERE id = ?');
+const findUser = db.prepare('SELECT * FROM users WHERE id = ? LIMIT 1');
 const updatePassword = db.prepare('UPDATE users SET password = ? WHERE id = ?');
 const getUserPassword = db.prepare("SELECT password FROM users WHERE username = ?");
 const getUserId = db.prepare("SELECT id FROM users WHERE username = ?");
