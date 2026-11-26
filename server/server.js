@@ -51,11 +51,11 @@ if (isProd) {
 }
 
 app.post("/api/login", async (req, res) => {
-    const user = await checkCredentials(req.body.username, req.body.password);
-    if (!user) return res.sendStatus(401);
-    req.session.regenerate(err => {
+    const userId = await checkCredentials(req.body.username, req.body.password);
+    if (!userId) return res.sendStatus(401);
+    req.userId.regenerate(err => {
         if (err) return res.sendStatus(500);
-        req.session.userId = user.id;
+        req.session.userId = userId;
         res.redirect(303, '/home');
     });
 });

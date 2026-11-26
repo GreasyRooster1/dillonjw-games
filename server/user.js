@@ -7,7 +7,7 @@ const SALT_ROUNDS = 12;
 db.exec(`
   CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    username TEXT NOT NULL,
+    username TEXT UNIQUE NOT NULL,
     password TEXT NOT NULL,
     forcePasswordUpdate INT NOT NULL DEFAULT 0,
     dateCreated INTEGER NOT NULL,
@@ -17,6 +17,8 @@ db.exec(`
 
 const findUser = db.prepare('SELECT * FROM users WHERE id = ?');
 const updatePassword = db.prepare('UPDATE users SET password = ? WHERE id = ?');
+const getUserPassword = db.prepare("SELECT password FROM users WHERE username = ?");
+const getUserId = db.prepare("SELECT id FROM users WHERE username = ?");
 
 router.get("/me", (req, res) => {
     let data = findUser.get(req.session.userId)
@@ -30,7 +32,15 @@ router.post("/updatePassword", async (req, res) => {
 });
 
 export async function checkCredentials(username, password) {
-    return username === "test" && password === "change-me" ? { id: 1 } : null;
+    let passwordHash = getUserPassword.get(username);
+    if (!passwordHash) {
+        return null;
+    }
+    const hashedPassword = await bcrypt.hash(password, SALT_ROUNDS);
+    if(hashedPassword===passwordHash) {
+        let id = getUserId.get(username)
+        return id?id:null;
+    }
 }
 
 export default router;
