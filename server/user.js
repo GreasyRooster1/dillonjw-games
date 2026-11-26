@@ -15,10 +15,8 @@ db.exec(`
     dateLastLogin INTEGER
   );
   INSERT INTO users (id, username, password, forcePasswordUpdate,dateCreated,dateLastLogin)
-  SELECT (0, 'admin', ${bcrypt.hash("password", SALT_ROUNDS)},1,${SERVER_CREATION_DATE},null)
-  WHERE NOT EXISTS (
-    SELECT 1 FROM users WHERE id = 0
-);
+  VALUES (0, 'admin', '${await bcrypt.hash("password", SALT_ROUNDS)}',1,${SERVER_CREATION_DATE},null)
+  ON CONFLICT DO NOTHING;
 `);
 
 const findUser = db.prepare('SELECT * FROM users WHERE id = ?');
@@ -39,11 +37,10 @@ router.post("/updatePassword", async (req, res) => {
 
 export async function checkCredentials(username, password) {
     let passwordHash = getUserPassword.get(username);
-    if (!passwordHash) {
+    if (!passwordHash&&!passwordHash.password) {
         return null;
     }
-    const hashedPassword = await bcrypt.hash(password, SALT_ROUNDS);
-    if(hashedPassword===passwordHash) {
+    if(await bcrypt.compare(password,passwordHash.password)) {
         let id = getUserId.get(username)
         return id?id:null;
     }
