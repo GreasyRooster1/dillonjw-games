@@ -4,6 +4,9 @@ import session from "express-session";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import {checkCredentials} from "./user.js";
+import gamesRoutes from "./games.js";
+import userRoutes from "./user.js";
 
 const isProd = process.env.NODE_ENV === "production";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -68,7 +71,8 @@ app.use((req, res, next) => {
     return req.accepts("html") ? res.redirect("/login") : res.sendStatus(401);
 });
 
-app.get("/api/me", (req, res) => res.json({ id: req.session.userId }));
+app.use("/users",userRoutes);
+app.use("/games",gamesRoutes);
 
 
 // ---------- The main React app ----------
@@ -80,8 +84,3 @@ if (!isProd) {
 }
 
 app.listen(3000, () => console.log("http://localhost:3000"));
-
-// Replace with a real lookup; hash passwords with argon2 or bcrypt.
-async function checkCredentials(username, password) {
-    return username === "test" && password === "change-me" ? { id: 1 } : null;
-}
