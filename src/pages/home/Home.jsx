@@ -24,17 +24,19 @@ function Home(props) {
                     <Text className={styles.welcome} size="8" weight="bold">{user?.username}</Text>
                 </Card>
                 <div className={styles.navBuffer}></div>
-                <Grid className={styles.gameGrid} p="4" direction="row" columns={{initial:"3",sm:"4",md:"4",xl:"6"}} gap="4">
-                    <GameCard title={"Bloons"} img={bloons}/>
-                    <GameCard title={"Bloons"} img={bloons}/>
-                    <GameCard title={"Bloons"} img={bloons}/>
-                    <GameCard title={"Bloons"} img={bloons}/>
-                    <GameCard title={"Bloons"} img={bloons}/>
-                    <GameCard title={"Bloons"} img={bloons}/>
-                    <GameCard title={"Bloons"} img={bloons}/>
-                    <GameCard title={"Bloons"} img={bloons}/>
-                    <GameCard title={"Bloons"} img={bloons}/>
-                </Grid>
+                <Flex className={styles.mainContent} direction="column">
+                    <Grid className={styles.gameGrid} p="4" direction="row" columns={{initial:"3",sm:"4",md:"4",xl:"6"}} gap="4">
+                        <GameCard title={"Bloons"} img={bloons}/>
+                        <GameCard title={"Bloons"} img={bloons}/>
+                        <GameCard title={"Bloons"} img={bloons}/>
+                        <GameCard title={"Bloons"} img={bloons}/>
+                        <GameCard title={"Bloons"} img={bloons}/>
+                        <GameCard title={"Bloons"} img={bloons}/>
+                        <GameCard title={"Bloons"} img={bloons}/>
+                        <GameCard title={"Bloons"} img={bloons}/>
+                        <GameCard title={"Bloons"} img={bloons}/>
+                    </Grid>
+                </Flex>
             </Flex>
         </Box>
         </>
