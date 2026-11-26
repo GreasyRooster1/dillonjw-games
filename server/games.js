@@ -1,18 +1,22 @@
-import { DatabaseSync } from 'node:sqlite';
 import express from 'express';
+import {db} from "./server.js";
 const router = express.Router();
-const db = new DatabaseSync('app.db');
 
 db.exec(`
-  CREATE TABLE IF NOT EXISTS users (
+  CREATE TABLE IF NOT EXISTS games (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
-    email TEXT UNIQUE NOT NULL
+    desc TEXT,
+    runtime TEXT NOT NULL,
+    data TEXT NOT NULL
   )
 `);
 
+const getAllGames = db.prepare('SELECT * FROM games');
+
 router.get('/', (req, res) => {
-    res.json([{ id: 1, name: 'Alice' }]);
+    let games = getAllGames.all();
+    res.json(games);
 });
 
 router.get('/:id', (req, res) => {

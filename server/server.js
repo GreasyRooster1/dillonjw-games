@@ -7,10 +7,13 @@ import { fileURLToPath } from "node:url";
 import {checkCredentials} from "./user.js";
 import gamesRoutes from "./games.js";
 import userRoutes from "./user.js";
+import {DatabaseSync} from "node:sqlite";
 
 const isProd = process.env.NODE_ENV === "production";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
+export const db = new DatabaseSync('app.db');
+
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -41,11 +44,11 @@ async function sendDevHtml(file, req, res) {
 // ---------- Public: login page and login API ----------
 app.get("/login", (req, res) => {
     if (req.session.userId) return res.redirect("/home");
-    if (!isProd) return sendDevHtml("login.html", req, res);
-    res.sendFile(path.join(__dirname, "dist/login/login.html"));
+    if (!isProd) return sendDevHtml("../login.html", req, res);
+    res.sendFile(path.join(__dirname, "../dist/login/login.html"));
 });
 if (isProd) {
-    app.use("/login/assets", express.static(path.join(__dirname, "dist/login/assets")));
+    app.use("/login/assets", express.static(path.join(__dirname, "../dist/login/assets")));
 }
 
 app.post("/api/login", async (req, res) => {
@@ -71,16 +74,16 @@ app.use((req, res, next) => {
     return req.accepts("html") ? res.redirect("/login") : res.sendStatus(401);
 });
 
-app.use("/users",userRoutes);
-app.use("/games",gamesRoutes);
+app.use("/api/users",userRoutes);
+app.use("/api/games",gamesRoutes);
 
 
 // ---------- The main React app ----------
 if (!isProd) {
-    app.use((req, res) => sendDevHtml("index.html", req, res));
+    app.use((req, res) => sendDevHtml("../index.html", req, res));
 } else {
-    app.use(express.static(path.join(__dirname, "dist/app"), { index: false }));
-    app.use((req, res) => res.sendFile(path.join(__dirname, "dist/app/index.html")));
+    app.use(express.static(path.join(__dirname, "../dist/app"), { index: false }));
+    app.use((req, res) => res.sendFile(path.join(__dirname, "../dist/app/index.html")));
 }
 
 app.listen(3000, () => console.log("http://localhost:3000"));
