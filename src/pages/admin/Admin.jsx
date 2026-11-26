@@ -26,24 +26,28 @@ function Admin(props) {
                 <Flex mt="5">
                     <Card>
                         <Text size="4" weight="bold">Create Game</Text>
-                        <form>
-                            <label htmlFor="name">Name:</label>
-                            <TextField.Root id="name" name="name" required/>
+                        <form method="post" action="/api/admin/new_game">
+                            <Flex direction="column">
+                                <label htmlFor="name">Name:</label>
+                                <TextField.Root id="name" name="name" required/>
 
-                            <label htmlFor="desc">Description:</label>
-                            <TextArea id="desc" name="desc" required/>
+                                <label htmlFor="desc">Description:</label>
+                                <TextArea id="desc" name="desc" required/>
 
-                            <label htmlFor="runtime">Runtime:</label>
-                            <RadioCards.Root name="runtime" id="runtime" defaultValue="p5js" columns={{ initial: "1", sm: "3" }}>
-                                <RadioCards.Item value="p5js">
-                                    <Flex direction="column" width="100%">
-                                        <Text weight="bold">P5js</Text>
-                                    </Flex>
-                                </RadioCards.Item>
-                            </RadioCards.Root>
+                                <label htmlFor="runtime">Runtime:</label>
+                                <RadioCards.Root name="runtime" id="runtime" defaultValue="p5js" columns={{ initial: "1", sm: "3" }}>
+                                    <RadioCards.Item value="p5js">
+                                        <Flex direction="column" width="100%">
+                                            <Text weight="bold">P5js</Text>
+                                        </Flex>
+                                    </RadioCards.Item>
+                                </RadioCards.Root>
 
+                                <label htmlFor="data">Code:</label>
+                                <TextArea id="data" name="data" style={{minHeight:"320px"}} required/>
 
-                            <Button variant="classic" type="submit" mt="4">Send Message</Button>
+                                <Button variant="classic" type="submit" mt="4">Post Game</Button>
+                            </Flex>
                         </form>
                     </Card>
                 </Flex>

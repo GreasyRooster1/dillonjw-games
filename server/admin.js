@@ -17,13 +17,16 @@ const checkAdmin = (req, res, next) => {
     let role = getRole.get(req.session.userId).role;
     if(role==="admin") {
         next();
+    }else{
+        return res.status(401).send('Unauthorized');
     }
 };
 
 router.use(checkAdmin);
 
-router.post('/addGame', (req, res) => {
-    postGame.run(req.query.name,req.query.desc,req.query.runtime,);
+router.post('/add_game', (req, res) => {
+    console.log("add game")
+    postGame.run(req.body.name,req.body.desc,req.body.runtime,"/protected/bloons1.png",req.body.data);
     res.sendStatus(204);
 });
 

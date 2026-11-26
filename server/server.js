@@ -16,7 +16,7 @@ const app = express();
 
 
 app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.urlencoded({ limit: '10mb',extended: true }));
 app.use(session({
     secret: process.env.SESSION_SECRET || "dev-only-secret",
     resave: false,
@@ -81,7 +81,7 @@ app.use((req, res, next) => {
 
 app.use("/api/users",userRoutes);
 app.use("/api/games",gamesRoutes);
-app.use("/api/admin",adminRoutes)
+app.use("/api/admin",adminRoutes);
 
 
 // ---------- The main React app ----------
