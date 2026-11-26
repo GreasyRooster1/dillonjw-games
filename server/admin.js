@@ -24,7 +24,7 @@ const checkAdmin = (req, res, next) => {
 
 router.use(checkAdmin);
 
-router.post('/add_game', (req, res) => {
+router.post('/new_game', (req, res) => {
     console.log("add game")
     postGame.run(req.body.name,req.body.desc,req.body.runtime,"/protected/bloons1.png",req.body.data);
     res.sendStatus(204);

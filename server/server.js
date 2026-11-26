@@ -87,6 +87,7 @@ app.use("/api/admin",adminRoutes);
 // ---------- The main React app ----------
 if (!isProd) {
     app.use((req, res) => sendDevHtml("../index.html", req, res));
+    app.use("/protected", express.static(path.join(__dirname, "../public/protected")));
 } else {
     app.use(express.static(path.join(__dirname, "../dist/app"), { index: false }));
     app.use((req, res) => res.sendFile(path.join(__dirname, "../dist/app/index.html")));
