@@ -19,8 +19,4 @@ router.get('/', (req, res) => {
     res.json(games);
 });
 
-router.get('/:id', (req, res) => {
-    res.json({ id: req.params.id, name: 'Alice' });
-});
-
 export default router;

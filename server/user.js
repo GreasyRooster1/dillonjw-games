@@ -26,6 +26,7 @@ const getUserPassword = db.prepare("SELECT password FROM users WHERE username = 
 const getUserId = db.prepare("SELECT id FROM users WHERE username = ?");
 
 router.get("/me", (req, res) => {
+    console.log(req.session)
     let data = findUser.get(req.session.userId)
     res.json(data)
 });
@@ -43,7 +44,7 @@ export async function checkCredentials(username, password) {
     }
     if(await bcrypt.compare(password,passwordHash.password)) {
         let id = getUserId.get(username)
-        return id?id:null;
+        return id?id.id:null;
     }
 }
 
