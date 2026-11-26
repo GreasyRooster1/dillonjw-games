@@ -7,7 +7,8 @@ db.exec(`
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
     desc TEXT,
-    runtime TEXT NOT NULL,
+    runtimeEnv TEXT NOT NULL,
+    img TEXT NOT NULL,
     data TEXT NOT NULL
   )
 `);
