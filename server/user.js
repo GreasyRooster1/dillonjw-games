@@ -15,7 +15,10 @@ db.exec(`
     dateLastLogin INTEGER
   );
   INSERT INTO users (id, username, password, forcePasswordUpdate,dateCreated,dateLastLogin)
-  VALUES (0, 'admin', '$2a$12$E6mCkdkbCPqgsb5IiA9Lv.4v7a6jP1PgBGB/EKxHQgERevUqA2WJy',1,${SERVER_CREATION_DATE},null);
+  SELECT (0, 'admin', '$2a$12$Oy0DgI0ZNDVW5xXVu/l8H.uk9Om455PfoErJQdBC0neJ8WkqQIj4a',1,${SERVER_CREATION_DATE},null)
+  WHERE NOT EXISTS (
+    SELECT 1 FROM users WHERE id = 0
+);
 `);
 
 //admin, password
