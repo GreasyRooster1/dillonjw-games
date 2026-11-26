@@ -12,10 +12,11 @@ db.exec(`
     password TEXT NOT NULL,
     forcePasswordUpdate INT NOT NULL DEFAULT 0,
     dateCreated INTEGER NOT NULL,
-    dateLastLogin INTEGER
+    dateLastLogin INTEGER,
+    role TEXT NOT NULL DEFAULT 'user'
   );
-  INSERT INTO users (id, username, password, forcePasswordUpdate,dateCreated,dateLastLogin)
-  VALUES (0, 'admin', '${await bcrypt.hash("password", SALT_ROUNDS)}',1,${SERVER_CREATION_DATE},null)
+  INSERT INTO users (id, username, password, forcePasswordUpdate,dateCreated,dateLastLogin,role)
+  VALUES (0, 'admin', '${await bcrypt.hash("password", SALT_ROUNDS)}',1,${SERVER_CREATION_DATE},null,'admin')
   ON CONFLICT DO NOTHING;
 `);
 
