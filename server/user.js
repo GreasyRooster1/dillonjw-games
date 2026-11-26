@@ -15,13 +15,11 @@ db.exec(`
     dateLastLogin INTEGER
   );
   INSERT INTO users (id, username, password, forcePasswordUpdate,dateCreated,dateLastLogin)
-  SELECT (0, 'admin', '$2a$12$Oy0DgI0ZNDVW5xXVu/l8H.uk9Om455PfoErJQdBC0neJ8WkqQIj4a',1,${SERVER_CREATION_DATE},null)
+  SELECT (0, 'admin', ${bcrypt.hash("password", SALT_ROUNDS)},1,${SERVER_CREATION_DATE},null)
   WHERE NOT EXISTS (
     SELECT 1 FROM users WHERE id = 0
 );
 `);
-
-//admin, password
 
 const findUser = db.prepare('SELECT * FROM users WHERE id = ?');
 const updatePassword = db.prepare('UPDATE users SET password = ? WHERE id = ?');
