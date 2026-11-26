@@ -60,7 +60,8 @@ app.post("/api/login", async (req, res) => {
         req.session.save((err) => {
             if (err) return res.sendStatus(500);
             res.redirect(303, '/home');
-        sijdfn});
+            console.log(req.session)
+        });
     });
 });
 
@@ -70,7 +71,7 @@ app.post("/api/logout", (req, res) => {
 
 // ---------- Everything below requires login ----------
 app.use((req, res, next) => {
-    if (req.session.userId) {
+    if (req.session.userId!==undefined) {
         res.set("Cache-Control", "private, no-store");
         return next();
     }

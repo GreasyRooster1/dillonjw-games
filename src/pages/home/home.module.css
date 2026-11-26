@@ -30,3 +30,8 @@
 .nav:before{
     border-radius: 0 !important;
 }
+.welcome{
+    text-wrap: wrap;
+    max-width: 100%;
+    text-transform: capitalize;
+}

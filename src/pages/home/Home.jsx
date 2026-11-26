@@ -9,8 +9,8 @@ function Home(props) {
     const [user,setUser] = React.useState(null);
 
     useEffect(() => {
-        fetch('/api/users/me').then(r => {
-            setUser(r);
+        fetch('/api/users/me').then(async r => {
+            setUser(await r.json());
         })
     }, []);
 
@@ -21,7 +21,7 @@ function Home(props) {
         <Box className={styles.main}>
             <Flex direction="row">
                 <Card className={styles.nav}>
-                    <Text size="8" weight="bold">Welcome, {user?.username}</Text>
+                    <Text className={styles.welcome} size="8" weight="bold">{user?.username}</Text>
                 </Card>
                 <div className={styles.navBuffer}></div>
                 <Grid className={styles.gameGrid} p="4" direction="row" columns={{initial:"3",sm:"4",md:"4",xl:"6"}} gap="4">
