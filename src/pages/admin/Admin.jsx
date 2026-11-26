@@ -2,7 +2,7 @@ import React, {useEffect} from 'react';
 import { useNavigate } from "react-router";
 import Background from "../../login/Background.jsx";
 import styles from "./admin.module.css";
-import {Box, Button, Card, Flex, Separator, Text, TextArea, TextField} from "@radix-ui/themes";
+import {Box, Button, Card, Flex, Separator, Text, TextArea, TextField, RadioCards} from "@radix-ui/themes";
 
 
 function Admin(props) {
@@ -28,10 +28,20 @@ function Admin(props) {
                         <Text size="4" weight="bold">Create Game</Text>
                         <form>
                             <label htmlFor="name">Name:</label>
-                            <TextField.Root type="text" id="name" name="name" required/>
+                            <TextField.Root id="name" name="name" required/>
 
                             <label htmlFor="desc">Description:</label>
-                            <TextArea type="text" id="desc" name="desc" required/>
+                            <TextArea id="desc" name="desc" required/>
+
+                            <label htmlFor="runtime">Runtime:</label>
+                            <RadioCards.Root name="runtime" id="runtime" defaultValue="p5js" columns={{ initial: "1", sm: "3" }}>
+                                <RadioCards.Item value="p5js">
+                                    <Flex direction="column" width="100%">
+                                        <Text weight="bold">P5js</Text>
+                                    </Flex>
+                                </RadioCards.Item>
+                            </RadioCards.Root>
+
 
                             <Button variant="classic" type="submit" mt="4">Send Message</Button>
                         </form>
