@@ -3,6 +3,7 @@ import {db} from "./db.js";
 import bcrypt from 'bcrypt';
 
 const SALT_ROUNDS = 12;
+const SERVER_CREATION_DATE = Math.floor(Date.now() / 1000);
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS users (
@@ -12,8 +13,12 @@ db.exec(`
     forcePasswordUpdate INT NOT NULL DEFAULT 0,
     dateCreated INTEGER NOT NULL,
     dateLastLogin INTEGER
-  )
+  );
+  INSERT INTO users (id, username, password, forcePasswordUpdate,dateCreated,dateLastLogin)
+  VALUES (0, 'admin', '$2a$12$E6mCkdkbCPqgsb5IiA9Lv.4v7a6jP1PgBGB/EKxHQgERevUqA2WJy',1,${SERVER_CREATION_DATE},null);
 `);
+
+//admin, password
 
 const findUser = db.prepare('SELECT * FROM users WHERE id = ?');
 const updatePassword = db.prepare('UPDATE users SET password = ? WHERE id = ?');
