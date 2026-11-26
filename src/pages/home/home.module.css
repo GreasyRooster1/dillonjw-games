@@ -3,9 +3,30 @@
     height: 100vh;
     top:0;
     left:0;
-    position: absolute;
+    margin-top:-100vh;
+    position: relative;
+    overflow-x:hidden;
+    overflow-y: auto;
 }
 
 .gameGrid{
     width:100%;
+    height:100%;
+}
+.nav{
+    min-width: 240px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    border-radius: 0 !important;
+}
+.navBuffer{
+    min-width: 240px;
+}
+.nav:after{
+    border-radius: 0 !important;
+}
+.nav:before{
+    border-radius: 0 !important;
 }
