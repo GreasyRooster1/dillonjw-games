@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import {checkCredentials} from "./user.js";
 import gamesRoutes from "./games.js";
 import userRoutes from "./user.js";
+import adminRoutes from "./admin.js";
 import {DatabaseSync} from "node:sqlite";
 
 const isProd = process.env.NODE_ENV === "production";
@@ -42,7 +43,7 @@ async function sendDevHtml(file, req, res) {
 
 // ---------- Public: login page and login API ----------
 app.get("/login", (req, res) => {
-    if (req.session.userId) return res.redirect("/home");
+    if (req.session.userId!==undefined) return res.redirect("/home");
     if (!isProd) return sendDevHtml("../login.html", req, res);
     res.sendFile(path.join(__dirname, "../dist/login/login.html"));
 });
@@ -80,6 +81,7 @@ app.use((req, res, next) => {
 
 app.use("/api/users",userRoutes);
 app.use("/api/games",gamesRoutes);
+app.use("/api/admin",adminRoutes)
 
 
 // ---------- The main React app ----------
@@ -88,6 +90,7 @@ if (!isProd) {
 } else {
     app.use(express.static(path.join(__dirname, "../dist/app"), { index: false }));
     app.use((req, res) => res.sendFile(path.join(__dirname, "../dist/app/index.html")));
+    app.use("/protected", express.static(path.join(__dirname, "../dist/protected")));
 }
 
 app.listen(3000, () => console.log("http://localhost:3000"));
