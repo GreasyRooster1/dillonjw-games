@@ -23,7 +23,7 @@ function Admin(props) {
                     <Text size="9" weight="bold">Admin Console</Text>
                 </Flex>
                 <Separator size="4"/>
-                <Flex mt="5">
+                <Flex mt="5" gap="4">
                     <Card>
                         <Text size="4" weight="bold">Create Game</Text>
                         <form method="post" action="/api/admin/new_game">
@@ -50,6 +50,20 @@ function Admin(props) {
                             </Flex>
                         </form>
                     </Card>
+
+                    <Flex direction="column" gap="4">
+                        <Card>
+                            <Text size="4" weight="bold">Create User</Text>
+                            <form method="post" action="/api/admin/new_user">
+                                <Flex direction="column">
+                                    <label htmlFor="username">Username:</label>
+                                    <TextField.Root id="username" name="username" required/>
+
+                                    <Button variant="classic" type="submit" mt="4">Create User</Button>
+                                </Flex>
+                            </form>
+                        </Card>
+                    </Flex>
                 </Flex>
             </Box>
         </>

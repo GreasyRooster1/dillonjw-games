@@ -21,6 +21,14 @@ function Home(props) {
     const redirectAdmin = ()=>{
         navigate("/admin");
     }
+    const logout = ()=>{
+        fetch('/api/logout/',{
+            method:"POST",
+        }).then(async r => {
+            navigate("/login");
+            window.location.reload();
+        })
+    }
 
     return (
         <>
@@ -41,6 +49,7 @@ function Home(props) {
                     </div>
                     <Flex direction="column" style={{marginTop:"auto"}} px={"2"} gap={"2"}>
                         <Button color={"gray"} variant="surface">Change Password</Button>
+                        <Button variant="surface" onClick={logout}>Logout</Button>
                         {props.user.role==="admin"&&<Button color="cyan" variant="surface" onClick={redirectAdmin}>Admin Console</Button>}
                     </Flex>
                 </Card>
