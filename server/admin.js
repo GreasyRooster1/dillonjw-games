@@ -16,7 +16,7 @@ const newUser = db.prepare(`
     VALUES (?, '${await bcrypt.hash("password", SALT_ROUNDS)}',1,?,null,'user')
     ON CONFLICT DO NOTHING;
 `);
-const updateGame = db.prepare('UPDATE games SET data = ?, dateLastUpdate = ? WHERE id = ?');
+const updateGame = db.prepare('UPDATE games SET data = ?, dateLastUpdate = ?, version=? WHERE id = ?');
 const getRole = db.prepare("SELECT role FROM users where id = ?");
 
 const checkAdmin = (req, res, next) => {
@@ -46,7 +46,7 @@ router.post('/new_user', (req, res) => {
 });
 
 router.post('/update_game', (req, res) => {
-    updateGame.run(req.body.data, unixTime(), req.body.id)
+    updateGame.run(req.body.data, unixTime(), req.body.version, req.body.id)
     res.sendStatus(204);
 });
 
