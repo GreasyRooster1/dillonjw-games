@@ -17,6 +17,8 @@
     min-width: 240px;
     height: 100vh;
     position: fixed;
+    display: flex;
+    flex-direction: column;
     top: 0;
     left: 0;
     border-radius: 0 !important;

@@ -1,20 +1,26 @@
 import React, {useEffect} from 'react';
 import Background from "../../login/Background.jsx";
-import {Box, Card, Flex, Grid, Separator, Text} from "@radix-ui/themes";
+import {Box, Button, Card, Flex, Grid, Separator, Text} from "@radix-ui/themes";
 import styles from "./home.module.css";
 import GameCard from "./GameCard.jsx";
 import bloons from "/src/assets/bloons1.png"
 import GameItem from "./GameItem.jsx";
+import {useNavigate} from "react-router";
 
 function Home(props) {
 
     const [games,setGames] = React.useState(null);
+    const navigate = useNavigate();
 
     useEffect(() => {
         fetch('/api/games/').then(async r => {
             setGames(await r.json());
         })
     }, []);
+
+    const redirectAdmin = ()=>{
+        navigate("/admin");
+    }
 
     return (
         <>
@@ -23,13 +29,19 @@ function Home(props) {
         <Box className={styles.main}>
             <Flex direction="row">
                 <Card className={styles.nav}>
-                    <Text weight="bold" size="5" align="center" style={{width:"100%"}} as="div" mb="4">All Games</Text>
-                    <Flex direction="column">
-                        {games&&
-                            games.map((game,index) =>(
-                                <GameItem key={index} name={game.name} img={game.img}/>
-                            ))
-                        }
+                    <div>
+                        <Text weight="bold" size="5" align="center" style={{width:"100%"}} as="div" mb="4">All Games</Text>
+                        <Flex direction="column">
+                            {games&&
+                                games.map((game,index) =>(
+                                    <GameItem key={index} name={game.name} img={game.img}/>
+                                ))
+                            }
+                        </Flex>
+                    </div>
+                    <Flex direction="column" style={{marginTop:"auto"}} px={"2"} gap={"2"}>
+                        <Button color={"gray"} variant="surface">Change Password</Button>
+                        {props.user.role==="admin"&&<Button color="cyan" variant="surface" onClick={redirectAdmin}>Admin Console</Button>}
                     </Flex>
                 </Card>
                 <div className={styles.navBuffer}></div>
