@@ -69,6 +69,8 @@ function Admin(props) {
                                 <Flex direction="column">
                                     <label htmlFor="id">Id:</label>
                                     <TextField.Root type="number" id="id" name="id" required/>
+                                    <label htmlFor="version">Version:</label>
+                                    <TextField.Root id="version" name="version" required/>
                                     <label htmlFor="data">Code:</label>
                                     <TextArea id="data" name="data" style={{minHeight:"320px"}} required/>
                                     <Button variant="classic" type="submit" mt="4">Update Game</Button>
