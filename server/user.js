@@ -29,6 +29,7 @@ const removeResetReq = db.prepare("UPDATE users SET forcePasswordUpdate = 0 WHER
 router.get("/me", (req, res) => {
     console.log(req.session)
     let data = findUser.get(req.session.userId)
+    console.log(data)
     res.json(data)
 });
 

@@ -6,6 +6,7 @@ import Admin from "./pages/admin/Admin.jsx";
 import Background from "./login/Background.jsx";
 import styles from "./pages/home/home.module.css";
 import React, {useEffect} from "react";
+import Game from "./pages/game/Game.jsx";
 
 function App() {
     const [user,setUser] = React.useState(null);
@@ -22,13 +23,14 @@ function App() {
     }
 
     if(!user){
-        return (<></>);
+        return (<>Loading...</>);
     }
     return (
       <BrowserRouter>
           <Routes>
               <Route path="/home" element={<Home user={user} reloadUser={reloadUser}/>} />
               <Route path="/admin" element={<Admin user={user}/>} />
+              <Route path="/game/:id" element={<Game/>} />
           </Routes>
       </BrowserRouter>
     )
