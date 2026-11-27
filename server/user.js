@@ -2,7 +2,7 @@ import router from "./games.js";
 import {db} from "./db.js";
 import bcrypt from 'bcrypt';
 
-const SALT_ROUNDS = 12;
+export const SALT_ROUNDS = 12;
 const SERVER_CREATION_DATE = Math.floor(Date.now() / 1000);
 
 db.exec(`

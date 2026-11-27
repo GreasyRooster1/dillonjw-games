@@ -1,5 +1,7 @@
 import express from 'express';
 import {db} from "./db.js";
+import bcrypt from "bcrypt";
+import {SALT_ROUNDS} from "./user.js";
 const router = express.Router();
 
 
@@ -7,6 +9,11 @@ const postGame = db.prepare(`
     INSERT INTO games (name, desc, runtimeEnv,img,data)
     VALUES (?,?,?,?,?)
     ON CONFLICT DO NOTHING
+`);
+const newUser = db.prepare(`
+    INSERT INTO users (username, password, forcePasswordUpdate,dateCreated,dateLastLogin,role)
+    VALUES (?, '${await bcrypt.hash("password", SALT_ROUNDS)}',1,?,null,'user')
+    ON CONFLICT DO NOTHING;
 `);
 const getRole = db.prepare("SELECT role FROM users where id = ?");
 
@@ -25,8 +32,14 @@ const checkAdmin = (req, res, next) => {
 router.use(checkAdmin);
 
 router.post('/new_game', (req, res) => {
-    console.log("add game")
+
     postGame.run(req.body.name,req.body.desc,req.body.runtime,"/protected/placeholder.png",req.body.data);
+    res.sendStatus(204);
+});
+
+
+router.post('/new_user', (req, res) => {
+    newUser.run(req.body.username, Math.floor(Date.now() / 1000))
     res.sendStatus(204);
 });
 

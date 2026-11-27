@@ -9,11 +9,13 @@ import gamesRoutes from "./games.js";
 import userRoutes from "./user.js";
 import adminRoutes from "./admin.js";
 import {DatabaseSync} from "node:sqlite";
+import {db} from "./db.js";
 
 const isProd = process.env.NODE_ENV === "production";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 
+const updateLoginTime = db.prepare("UPDATE users SET dateLastLogin = ? WHERE id = ?")
 
 app.use(express.json());
 app.use(express.urlencoded({ limit: '10mb',extended: true }));
@@ -57,6 +59,7 @@ app.post("/api/login", async (req, res) => {
     req.session.regenerate(err => {
         if (err) return res.sendStatus(500);
         req.session.userId = userId;
+        updateLoginTime.run(Date.now(),userId);
 
         req.session.save((err) => {
             if (err) return res.sendStatus(500);
