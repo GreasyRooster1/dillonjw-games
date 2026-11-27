@@ -1,12 +1,13 @@
 import React, {useEffect, useState} from 'react';
 import styles from './game.module.css';
 import {Box, Button, Flex} from "@radix-ui/themes";
-import {useParams} from "react-router";
+import {useNavigate, useParams} from "react-router";
 
 function Game(props) {
     const { id } = useParams();
     const [game, setGame] = useState([]);
     const [reloadKey, setReloadKey] = useState(0);
+    const navigate = useNavigate();
 
     const handleReload = () => {
         setReloadKey((prev) => prev + 1);
@@ -21,7 +22,8 @@ function Game(props) {
     return (
         <>
         <Box className={styles.overlay}>
-         <Button variant="outline" onClick={handleReload}>Reset</Button>
+            <Button variant="outline" color="gray" onClick={()=>navigate("/home")}>Home</Button>
+            <Button variant="outline" onClick={handleReload} ml="1">Reset</Button>
         </Box>
         <Flex justify="center" align="center" direction="row" className={styles.main}>
             <iframe

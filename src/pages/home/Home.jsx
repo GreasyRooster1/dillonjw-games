@@ -73,7 +73,7 @@ function Home(props) {
                         <Flex direction="column">
                             {games&&
                                 games.map((game,index) =>(
-                                    <GameItem key={index} name={game.name} img={game.img}/>
+                                    <GameItem key={index} id={game.id} name={game.name} img={game.img}/>
                                 ))
                             }
                         </Flex>
@@ -93,7 +93,7 @@ function Home(props) {
                     <Grid className={styles.gameGrid} direction="row" columns={{initial:"3",sm:"4",md:"4",xl:"6"}} gap="4">
                         {games&&
                             games.map((game,index) =>(
-                                <GameCard key={index} title={game.name} img={game.img}/>
+                                <GameCard key={index} id={game.id} title={game.name} desc={game.desc} img={game.img}/>
                             ))
                         }
                     </Grid>

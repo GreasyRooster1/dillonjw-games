@@ -9,11 +9,12 @@ db.exec(`
     desc TEXT,
     runtimeEnv TEXT NOT NULL,
     img TEXT NOT NULL,
+    thumbImg TEXT NOT NULL,
     data TEXT NOT NULL
   )
 `);
 
-const getAllGames = db.prepare('SELECT id,name,desc,runtimeEnv,img FROM games');
+const getAllGames = db.prepare('SELECT id,name,desc,runtimeEnv,img,thumbImg FROM games');
 const getGameById = db.prepare('SELECT * FROM games WHERE id = ?');
 
 router.get('/', (req, res) => {
