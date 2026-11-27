@@ -1,6 +1,6 @@
 import React, {useEffect} from 'react';
 import Background from "../../login/Background.jsx";
-import {Box, Button, Card, Flex, Grid, Separator, Text} from "@radix-ui/themes";
+import {Box, Button, Card, Flex, Grid, Separator, Text, TextField} from "@radix-ui/themes";
 import styles from "./home.module.css";
 import GameCard from "./GameCard.jsx";
 import bloons from "/src/assets/bloons1.png"
@@ -44,9 +44,21 @@ function Home(props) {
             <>
                 <Background />
 
-                <Flex className={styles.main}>
+                <Flex className={styles.main} justify={"center"} align={"center"}>
+                    <Card>
+                        <form method="post" action="/api/users/change_password">
+                            <Flex direction="column">
+                                <Text>You must enter a new password:</Text>
+                                <TextField.Root name="password" id="password" required placeholder="password"></TextField.Root>
+                                <Flex justify="end" mt="4">
+                                    <Button variant="classic" type="submit">Submit</Button>
+                                </Flex>
+                            </Flex>
+                        </form>
+                    </Card>
                 </Flex>
-        )
+            </>
+        );
     }
 
     return (

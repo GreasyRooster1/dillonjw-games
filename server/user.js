@@ -32,8 +32,13 @@ router.get("/me", (req, res) => {
 });
 
 router.post("/change_password", async (req, res) => {
-    console.log(req.query.password);
-    const hashedPassword = await bcrypt.hash(req.query.password, SALT_ROUNDS);
+    let password;
+    if (req.query){
+        password = req.query.password;
+    }else{
+        password = req.body.password;
+    }
+    const hashedPassword = await bcrypt.hash(password, SALT_ROUNDS);
     updatePassword.run(hashedPassword,req.session.userId)
     res.sendStatus(204)
 });
