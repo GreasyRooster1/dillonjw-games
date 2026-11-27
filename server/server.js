@@ -59,7 +59,7 @@ app.post("/api/login", async (req, res) => {
     req.session.regenerate(err => {
         if (err) return res.sendStatus(500);
         req.session.userId = userId;
-        updateLoginTime.run(Date.now(),userId);
+        updateLoginTime.run(Math.floor(Date.now()/1000),userId);
 
         req.session.save((err) => {
             if (err) return res.sendStatus(500);
