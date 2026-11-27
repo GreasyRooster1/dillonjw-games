@@ -6,8 +6,8 @@ const router = express.Router();
 
 
 const postGame = db.prepare(`
-    INSERT INTO games (name, desc, runtimeEnv,img,data)
-    VALUES (?,?,?,?,?)
+    INSERT INTO games (name, desc, runtimeEnv,img,thumbImg,data)
+    VALUES (?,?,?,?,?,?)
     ON CONFLICT DO NOTHING
 `);
 const newUser = db.prepare(`
@@ -33,7 +33,7 @@ router.use(checkAdmin);
 
 router.post('/new_game', (req, res) => {
 
-    postGame.run(req.body.name,req.body.desc,req.body.runtime,"/protected/placeholder.png",req.body.data);
+    postGame.run(req.body.name,req.body.desc,req.body.runtime,"/protected/placeholder.png","/protected/placeholder.png",req.body.data);
     res.sendStatus(204);
 });
 

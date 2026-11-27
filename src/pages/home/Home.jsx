@@ -73,7 +73,7 @@ function Home(props) {
                         <Flex direction="column">
                             {games&&
                                 games.map((game,index) =>(
-                                    <GameItem key={index} id={game.id} name={game.name} img={game.img}/>
+                                    <GameItem key={index} id={game.id} name={game.name} img={game.thumbImg}/>
                                 ))
                             }
                         </Flex>
@@ -90,13 +90,24 @@ function Home(props) {
                         <Text className={styles.welcome}  weight="bold">Welcome {props.user?.username}</Text>
                     </Flex>
                     <Separator my="6" size="4" />
-                    <Grid className={styles.gameGrid} direction="row" columns={{initial:"3",sm:"4",md:"4",xl:"6"}} gap="4">
-                        {games&&
-                            games.map((game,index) =>(
-                                <GameCard key={index} id={game.id} title={game.name} desc={game.desc} img={game.img}/>
-                            ))
-                        }
-                    </Grid>
+                    {(!games||games.length<1)?
+                        (
+                            <Flex justify="center" align="center" flexGrow="1">
+                                <div>
+                                    <Text size="8" weight="bold" align="center" as="div">There are no games yet!</Text>
+                                    <Text>Contact an administrator if you believe this is a mistake</Text>
+                                </div>
+                            </Flex>
+                        ):(
+                            <Grid className={styles.gameGrid} direction="row" columns={{initial:"3",sm:"4",md:"4",xl:"6"}} gap="4">
+                                {games&&
+                                    games.map((game,index) =>(
+                                        <GameCard key={index} id={game.id} title={game.name} desc={game.desc} img={game.img}/>
+                                    ))
+                                }
+
+                            </Grid>
+                    )}
                 </Flex>
             </Flex>
         </Box>
