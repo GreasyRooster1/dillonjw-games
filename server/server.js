@@ -15,7 +15,7 @@ const isProd = process.env.NODE_ENV === "production";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 
-const updateLoginTime = db.prepare("UPDATE users SET dateLastLogin = ? WHERE id = ?")
+const updateLoginTime = db.prepare("UPDATE users SET dateLastLogin = ? WHERE id = ?");
 
 app.use(express.json());
 app.use(express.urlencoded({ limit: '10mb',extended: true }));
@@ -55,10 +55,11 @@ if (isProd) {
 
 app.post("/api/login", async (req, res) => {
     const userId = await checkCredentials(req.body.username, req.body.password);
-    if (userId===false) return res.sendStatus(401);
+    if (userId===null||userId===undefined) return res.sendStatus(401);
     req.session.regenerate(err => {
         if (err) return res.sendStatus(500);
         req.session.userId = userId;
+        console.log(Math.floor(Date.now()/1000),userId)
         updateLoginTime.run(Math.floor(Date.now()/1000),userId);
 
         req.session.save((err) => {

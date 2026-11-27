@@ -29,6 +29,15 @@ function Home(props) {
             window.location.reload();
         })
     }
+    const changePassword = ()=>{
+        let newPassword = prompt("Enter your new password");
+        const params = new URLSearchParams({
+            password: newPassword,
+        });
+        fetch(`/api/users/change_password?${params}`, {
+            method: "POST",
+        });
+    }
 
     return (
         <>
@@ -48,7 +57,7 @@ function Home(props) {
                         </Flex>
                     </div>
                     <Flex direction="column" style={{marginTop:"auto"}} px={"2"} gap={"2"}>
-                        <Button color={"gray"} variant="surface">Change Password</Button>
+                        <Button color={"gray"} variant="surface" onClick={changePassword}>Change Password</Button>
                         <Button variant="surface" onClick={logout}>Logout</Button>
                         {props.user.role==="admin"&&<Button color="cyan" variant="surface" onClick={redirectAdmin}>Admin Console</Button>}
                     </Flex>
