@@ -1,9 +1,10 @@
 import router from "./games.js";
 import {db} from "./db.js";
 import bcrypt from 'bcrypt';
+import {unixTime} from "./util.js";
 
 export const SALT_ROUNDS = 12;
-const SERVER_CREATION_DATE = Math.floor(Date.now() / 1000);
+const SERVER_CREATION_DATE = unixTime();
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS users (

@@ -10,6 +10,7 @@ import userRoutes from "./user.js";
 import adminRoutes from "./admin.js";
 import {DatabaseSync} from "node:sqlite";
 import {db} from "./db.js";
+import {unixTime} from "./util.js";
 
 const isProd = process.env.NODE_ENV === "production";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -59,8 +60,8 @@ app.post("/api/login", async (req, res) => {
     req.session.regenerate(err => {
         if (err) return res.sendStatus(500);
         req.session.userId = userId;
-        console.log(Math.floor(Date.now()/1000),userId)
-        updateLoginTime.run(Math.floor(Date.now()/1000),userId);
+        console.log(unixTime(),userId)
+        updateLoginTime.run(unixTime(),userId);
 
         req.session.save((err) => {
             if (err) return res.sendStatus(500);
