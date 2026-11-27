@@ -63,6 +63,18 @@ function Admin(props) {
                                 </Flex>
                             </form>
                         </Card>
+                        <Card>
+                            <Text size="4" weight="bold">Update Game</Text>
+                            <form method="post" action="/api/admin/update_game">
+                                <Flex direction="column">
+                                    <label htmlFor="id">Id:</label>
+                                    <TextField.Root type="number" id="id" name="id" required/>
+                                    <label htmlFor="data">Code:</label>
+                                    <TextArea id="data" name="data" style={{minHeight:"320px"}} required/>
+                                    <Button variant="classic" type="submit" mt="4">Update Game</Button>
+                                </Flex>
+                            </form>
+                        </Card>
                     </Flex>
                 </Flex>
             </Box>
