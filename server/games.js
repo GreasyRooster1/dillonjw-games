@@ -43,6 +43,7 @@ router.get('/runtime', (req, res) => {
             margin:auto;
         }
         body{
+            overflow: hidden;
             margin:0;
             background: #000;
         }
