@@ -39,6 +39,16 @@ function Home(props) {
         });
     }
 
+    if(props.user.forcePasswordUpdate){
+        return (
+            <>
+                <Background />
+
+                <Flex className={styles.main}>
+                </Flex>
+        )
+    }
+
     return (
         <>
         <Background />
