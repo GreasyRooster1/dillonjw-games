@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import styles from './game.module.css';
-import {Box, Button, Flex} from "@radix-ui/themes";
+import {Box, Button, Flex,Text} from "@radix-ui/themes";
 import {useNavigate, useParams} from "react-router";
 
 function Game(props) {
@@ -21,10 +21,13 @@ function Game(props) {
 
     return (
         <>
-        <Box className={styles.overlay}>
-            <Button variant="outline" color="gray" onClick={()=>navigate("/home")}>Home</Button>
-            <Button variant="outline" onClick={handleReload} ml="1">Reset</Button>
-        </Box>
+        <Flex className={styles.overlay} direction="column">
+            <div>
+                <Button variant="outline" color="gray" onClick={()=>navigate("/home")}>Home</Button>
+                <Button variant="outline" onClick={handleReload} ml="1">Reset</Button>
+            </div>
+            <Text color="gray" size="2">{game.version}</Text>
+        </Flex>
         <Flex justify="center" align="center" direction="row" className={styles.main}>
             <iframe
                 className={styles.frame}

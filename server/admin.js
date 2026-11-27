@@ -8,7 +8,7 @@ const router = express.Router();
 
 const postGame = db.prepare(`
     INSERT INTO games (name, desc, runtimeEnv,img,thumbImg,version,dateLastUpdate,dateCreated,data)
-    VALUES (?,?,?,?,?,?)
+    VALUES (?,?,?,?,?,?,?,?,?)
     ON CONFLICT DO NOTHING
 `);
 const newUser = db.prepare(`
