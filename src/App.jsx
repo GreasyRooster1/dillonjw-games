@@ -9,12 +9,17 @@ import React, {useEffect} from "react";
 
 function App() {
     const [user,setUser] = React.useState(null);
+    const [reloadUserState,setReloadUserState] = React.useState(null);
 
     useEffect(() => {
         fetch('/api/users/me').then(async r => {
             setUser(await r.json());
         })
-    }, []);
+    }, [reloadUserState]);
+
+    const reloadUser = () => {
+        setReloadUserState(reloadUserState+1);
+    }
 
     if(!user){
         return (<></>);
@@ -22,7 +27,7 @@ function App() {
     return (
       <BrowserRouter>
           <Routes>
-              <Route path="/home" element={<Home user={user} />} />
+              <Route path="/home" element={<Home user={user} reloadUser={reloadUser}/>} />
               <Route path="/admin" element={<Admin user={user}/>} />
           </Routes>
       </BrowserRouter>

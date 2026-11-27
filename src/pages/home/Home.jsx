@@ -39,17 +39,17 @@ function Home(props) {
         });
     }
 
-    if(props.user.forcePasswordUpdate){
+    if(props.user.forcePasswordUpdate===1){
         return (
             <>
                 <Background />
 
                 <Flex className={styles.main} justify={"center"} align={"center"}>
                     <Card>
-                        <form method="post" action="/api/users/change_password">
+                        <form method="post" action="/api/users/change_password" onSubmit={()=>props.reloadUser()}>
                             <Flex direction="column">
                                 <Text>You must enter a new password:</Text>
-                                <TextField.Root name="password" id="password" required placeholder="password"></TextField.Root>
+                                <TextField.Root type="password" name="password" id="password" required placeholder="password"></TextField.Root>
                                 <Flex justify="end" mt="4">
                                     <Button variant="classic" type="submit">Submit</Button>
                                 </Flex>

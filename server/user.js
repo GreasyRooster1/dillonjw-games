@@ -24,6 +24,7 @@ const findUser = db.prepare('SELECT * FROM users WHERE id = ? LIMIT 1');
 const updatePassword = db.prepare('UPDATE users SET password = ? WHERE id = ?');
 const getUserPassword = db.prepare("SELECT password FROM users WHERE username = ?");
 const getUserId = db.prepare("SELECT id FROM users WHERE username = ?");
+const removeResetReq = db.prepare("UPDATE users SET forcePasswordUpdate = 0 WHERE id = ?");
 
 router.get("/me", (req, res) => {
     console.log(req.session)
@@ -33,13 +34,14 @@ router.get("/me", (req, res) => {
 
 router.post("/change_password", async (req, res) => {
     let password;
-    if (req.query){
+    if (req.query.password) {
         password = req.query.password;
     }else{
         password = req.body.password;
     }
     const hashedPassword = await bcrypt.hash(password, SALT_ROUNDS);
     updatePassword.run(hashedPassword,req.session.userId)
+    removeResetReq.run(req.session.userId)
     res.sendStatus(204)
 });
 
