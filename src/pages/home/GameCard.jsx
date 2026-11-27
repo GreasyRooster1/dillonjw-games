@@ -1,5 +1,5 @@
 import React from 'react';
-import {Button, Card, Flex, Inset, Text} from "@radix-ui/themes";
+import {Badge, Button, Card, Flex, Inset, Text} from "@radix-ui/themes";
 import styles from "./gameCard.module.css";
 import {useNavigate} from "react-router";
 
@@ -25,8 +25,12 @@ function GameCard(props) {
                     }}
                 />
             </Inset>
+            <Badge variant="solid" color="indigo" ml="2" size="1" className={styles.badge}>New</Badge>
             <Flex direction="column" justify="between">
-                <Text size="8" weight="bold">{props.title}</Text>
+                <Flex align="end">
+                    <Text size="8" weight="bold" align="center">{props.title}</Text>
+
+                </Flex>
                 <Text size="3" >{props.desc}</Text>
                 <Flex flexGrow="1" direction="row" justify="end" style={{marginTop:"auto",bottom:0,right:0,position:"absolute"}} p="3">
                     <Button onClick={launch} variant="classic">Launch</Button>

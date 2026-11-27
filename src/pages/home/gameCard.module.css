@@ -4,3 +4,8 @@
     aspect-ratio: 2/3;
     width:100%;
 }
+.badge{
+    position: absolute;
+    top: 5px;
+    right:5px;
+}
