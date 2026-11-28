@@ -10,6 +10,9 @@ function GameCard(props) {
         navigate("/game/"+props.id);
     }
 
+    const isNew = (Date.now()/1000)-props.dateCreated>(60*60*24*7)
+    const isUpdated = (Date.now()/1000)-props.dateLastUpdated>(60*60*24*3)&&!isNew;
+
     return (
         <Card className={styles.card}>
             <Inset clip="padding-box" side="top" pb="current">
@@ -25,7 +28,8 @@ function GameCard(props) {
                     }}
                 />
             </Inset>
-            <Badge variant="solid" color="indigo" ml="2" size="1" className={styles.badge}>New</Badge>
+            {isNew&&<Badge variant="solid" ml="2" size="3" className={styles.badge}>New</Badge>}
+            {isUpdated&&<Badge variant="solid" ml="2" size="3" className={styles.badge}>Updated</Badge>}
             <Flex direction="column" justify="between">
                 <Flex align="end">
                     <Text size="8" weight="bold" align="center">{props.title}</Text>

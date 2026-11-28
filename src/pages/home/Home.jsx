@@ -102,7 +102,7 @@ function Home(props) {
                             <Grid className={styles.gameGrid} direction="row" columns={{initial:"3",sm:"4",md:"4",xl:"6"}} gap="4">
                                 {games&&
                                     games.map((game,index) =>(
-                                        <GameCard key={index} id={game.id} title={game.name} desc={game.desc} img={game.img}/>
+                                        <GameCard key={index} id={game.id} title={game.name} desc={game.desc} img={game.img} dateCreated={game.dateCreated} dateLastUpdated={game.dateLastUpdated}/>
                                     ))
                                 }
 
