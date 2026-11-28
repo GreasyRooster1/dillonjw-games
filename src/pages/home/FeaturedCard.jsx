@@ -2,6 +2,7 @@ import React from 'react';
 import styles from "./featuredCard.module.css"
 import {Button, Flex, Inset, Text} from "@radix-ui/themes";
 import {useNavigate} from "react-router";
+import {Badge} from "@radix-ui/themes/dist/esm/index.d.ts";
 
 function FeaturedCard(props) {
     const navigate = useNavigate();
@@ -9,6 +10,9 @@ function FeaturedCard(props) {
     const launch = ()=>{
         navigate("/game/"+props.id);
     }
+
+    const isNew = (Date.now()/1000)-props.dateCreated>(60*60*24*7)
+    const isUpdated = (Date.now()/1000)-props.dateLastUpdated>(60*60*24*3)&&!isNew;
 
     return (
         <Flex className={styles.card}>
@@ -23,6 +27,8 @@ function FeaturedCard(props) {
                     backgroundColor: "var(--gray-5)",
                 }}
             />
+            {isNew&&<Badge variant="solid" ml="2" size="3" className={styles.badge}>New</Badge>}
+            {isUpdated&&<Badge variant="solid" ml="2" size="3" className={styles.badge}>Updated</Badge>}
             <Flex className={styles.overlay} p="4" direction="column" justify="between">
                 <Flex direction="column">
                     <Text size="8" weight="bold">{props.title}</Text>

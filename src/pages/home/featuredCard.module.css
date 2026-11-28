@@ -25,3 +25,8 @@
 .card:hover .overlay{
     opacity: 1;
 }
+.badge{
+    position: absolute;
+    top: 5px;
+    right:5px;
+}
