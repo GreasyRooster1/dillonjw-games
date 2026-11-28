@@ -7,6 +7,7 @@ import bloons from "/src/assets/bloons1.png"
 import GameItem from "./GameItem.jsx";
 import {useNavigate} from "react-router";
 import FeaturedCard from "./FeaturedCard.jsx";
+import BackgroundSubtle from "../../login/BackgroundSubtle.jsx";
 
 function Home(props) {
 
@@ -64,7 +65,7 @@ function Home(props) {
 
     return (
         <>
-        <Background />
+        <BackgroundSubtle />
 
         <Box className={styles.main}>
             <Flex direction="row">
@@ -91,7 +92,9 @@ function Home(props) {
                         <Text className={styles.welcome}  weight="bold">Welcome {props.user?.username}</Text>
                     </Flex>
                     <Separator my="6" size="4" />
-                    <Flex justify="center" align="center" height="60vh" width="100%">
+                    <Flex justify="center" align="center" height="60vh" width="100%" gap="3">
+                        <FeaturedCard />
+                        <FeaturedCard />
                         <FeaturedCard />
                     </Flex>
                     <Separator my="6" size="4" />
