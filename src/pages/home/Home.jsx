@@ -92,12 +92,6 @@ function Home(props) {
                         <Text className={styles.welcome}  weight="bold">Welcome {props.user?.username}</Text>
                     </Flex>
                     <Separator my="6" size="4" />
-                    <Flex justify="center" align="center" height="60vh" width="100%" gap="3">
-                        <FeaturedCard />
-                        <FeaturedCard />
-                        <FeaturedCard />
-                    </Flex>
-                    <Separator my="6" size="4" />
                     {(!games||games.length<1)?
                         (
                             <Flex justify="center" align="center" flexGrow="1">
@@ -107,6 +101,17 @@ function Home(props) {
                                 </div>
                             </Flex>
                         ):(
+                            <>
+                            <Flex justify="center" align="center" height="60vh" width="100%" gap="5">
+                                {games&&
+                                    games.map((game,index) =>(
+                                        <>
+                                            {game.featured&&<FeaturedCard key={index} id={game.id} title={game.name} desc={game.desc} img={game.img} dateCreated={game.dateCreated} dateLastUpdated={game.dateLastUpdated}/>}
+                                        </>
+                                    ))
+                                }
+                            </Flex>
+                            <Separator my="6" size="4" />
                             <Grid className={styles.gameGrid} direction="row" columns={{initial:"3",sm:"4",md:"4",xl:"6"}} gap="4">
                                 {games&&
                                     games.map((game,index) =>(
@@ -115,6 +120,7 @@ function Home(props) {
                                 }
 
                             </Grid>
+                            </>
                     )}
                 </Flex>
             </Flex>
