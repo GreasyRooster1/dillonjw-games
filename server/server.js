@@ -11,6 +11,10 @@ import adminRoutes from "./admin.js";
 import {DatabaseSync} from "node:sqlite";
 import {db} from "./db.js";
 import {unixTime} from "./util.js";
+import { RedisStore } from "connect-redis"; // v8+. On v7: import RedisStore from "connect-redis";
+import { createClient } from "redis";
+import createMemoryStore from "memorystore";
+import "dotenv/config";
 
 const isProd = process.env.NODE_ENV === "production";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -18,15 +22,21 @@ const app = express();
 
 const updateLoginTime = db.prepare("UPDATE users SET dateLastLogin = ? WHERE id = ?");
 
+const MemoryStore = createMemoryStore(session);
+
 app.use(express.json());
 app.use(express.urlencoded({ limit: '10mb',extended: true }));
-app.use(session({
-    secret: process.env.SESSION_SECRET || "dev-only-secret",
-    resave: false,
-    saveUninitialized: false,
-    cookie: { httpOnly: true, secure: isProd, sameSite: "lax" },
-    // In production, add a store (e.g. connect-redis).
-}));
+app.use(
+    session({
+        store: new MemoryStore({
+            checkPeriod: 1000 * 60 * 60 * 24, // prune expired sessions every 24h
+        }),
+        secret: process.env.SESSION_SECRET,
+        resave: false,
+        saveUninitialized: false,
+        cookie: { maxAge: 1000 * 60 * 60 * 24 }, // 1 day
+    })
+);
 if (isProd) app.set("trust proxy", 1);
 
 // ---------- Dev only: Vite serves modules and hot reload, but not pages ----------
