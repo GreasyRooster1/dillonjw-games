@@ -13,11 +13,12 @@ db.exec(`
     version TEXT NOT NULL,
     dateLastUpdate TEXT NOT NULL,
     dateCreated TEXT NOT NULL,
+    featured INTEGER NOT NULL DEFAULT 0,
     data TEXT NOT NULL
   )
 `);
 
-const getAllGames = db.prepare('SELECT id,name,desc,runtimeEnv,img,thumbImg,version,dateLastUpdate,dateCreated FROM games');
+const getAllGames = db.prepare('SELECT id,name,desc,runtimeEnv,img,thumbImg,version,dateLastUpdate,dateCreated,featured FROM games');
 const getGameById = db.prepare('SELECT * FROM games WHERE id = ?');
 
 router.get('/', (req, res) => {

@@ -6,6 +6,7 @@ import GameCard from "./GameCard.jsx";
 import bloons from "/src/assets/bloons1.png"
 import GameItem from "./GameItem.jsx";
 import {useNavigate} from "react-router";
+import FeaturedCard from "./FeaturedCard.jsx";
 
 function Home(props) {
 
@@ -88,6 +89,10 @@ function Home(props) {
                 <Flex className={styles.mainContent} direction="column" p="4">
                     <Flex justify="center" align="center" height="12vh">
                         <Text className={styles.welcome}  weight="bold">Welcome {props.user?.username}</Text>
+                    </Flex>
+                    <Separator my="6" size="4" />
+                    <Flex justify="center" align="center" height="60vh" width="100%">
+                        <FeaturedCard />
                     </Flex>
                     <Separator my="6" size="4" />
                     {(!games||games.length<1)?
