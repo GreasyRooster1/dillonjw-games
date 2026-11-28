@@ -78,6 +78,30 @@ function Admin(props) {
                             </form>
                         </Card>
                     </Flex>
+                    <Flex direction="column" gap="4">
+                        <Card>
+                            <Text size="4" weight="bold">Feature Game</Text>
+                            <form method="post" action="/api/admin/feature_game">
+                                <Flex direction="column">
+                                    <label htmlFor="id">Id:</label>
+                                    <TextField.Root type="number" id="id" name="id" required/>
+                                    <RadioCards.Root name="feature" id="feature" defaultValue="yes" my="4" columns={{ initial: "1", sm: "3" }}>
+                                        <RadioCards.Item value="yes">
+                                            <Flex direction="column" width="100%">
+                                                <Text weight="bold">Add Feature</Text>
+                                            </Flex>
+                                        </RadioCards.Item>
+                                        <RadioCards.Item value="no">
+                                            <Flex direction="column" width="100%">
+                                                <Text weight="bold">Remove Feature</Text>
+                                            </Flex>
+                                        </RadioCards.Item>
+                                    </RadioCards.Root>
+                                    <Button variant="classic" type="submit" mt="4">Feature Game</Button>
+                                </Flex>
+                            </form>
+                        </Card>
+                    </Flex>
                 </Flex>
             </Box>
         </>
