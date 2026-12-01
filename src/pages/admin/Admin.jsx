@@ -41,6 +41,11 @@ function Admin(props) {
                                             <Text weight="bold">P5js</Text>
                                         </Flex>
                                     </RadioCards.Item>
+                                    <RadioCards.Item value="p5js_raw">
+                                        <Flex direction="column" width="100%">
+                                            <Text weight="bold">P5js Raw</Text>
+                                        </Flex>
+                                    </RadioCards.Item>
                                 </RadioCards.Root>
 
                                 <label htmlFor="data">Code:</label>
