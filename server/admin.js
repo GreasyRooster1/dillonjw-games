@@ -48,7 +48,7 @@ router.post('/new_user', (req, res) => {
 });
 
 router.post('/update_game', (req, res) => {
-    updateGame.run(req.body.data, unixTime(), req.body.version, req.isDev, req.body.id)
+    updateGame.run(req.body.data, unixTime(), req.body.version, req.body.is_dev==="dev"?1:0, req.body.id)
     res.sendStatus(204);
 });
 
