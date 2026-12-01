@@ -55,7 +55,7 @@ router.post('/update_game', (req, res) => {
 });
 
 router.post('/update_img', (req, res) => {
-    changeImg.run(req.body.thumb,req.body.main, req.body.id)
+    changeImg.run(req.body.main,req.body.thumb, req.body.id)
     res.sendStatus(204);
 });
 
