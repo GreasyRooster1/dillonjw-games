@@ -17,6 +17,7 @@ const newUser = db.prepare(`
     ON CONFLICT DO NOTHING;
 `);
 const updateGame = db.prepare('UPDATE games SET data = ?, dateLastUpdate = ?, version=? WHERE id = ?');
+const changeImg = db.prepare('UPDATE games SET img = ?, thumbImg = ? WHERE id = ?');
 const featureGame = db.prepare('UPDATE games SET featured = ? WHERE id = ?');
 const getRole = db.prepare("SELECT role FROM users where id = ?");
 
@@ -48,6 +49,11 @@ router.post('/new_user', (req, res) => {
 
 router.post('/update_game', (req, res) => {
     updateGame.run(req.body.data, unixTime(), req.body.version, req.body.id)
+    res.sendStatus(204);
+});
+
+router.post('/update_img', (req, res) => {
+    changeImg.run(req.body.thumb,req.body.main, req.body.id)
     res.sendStatus(204);
 });
 

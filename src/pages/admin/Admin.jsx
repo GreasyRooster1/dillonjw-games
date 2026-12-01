@@ -101,6 +101,20 @@ function Admin(props) {
                                 </Flex>
                             </form>
                         </Card>
+                        <Card>
+                            <Text size="4" weight="bold">Update Image</Text>
+                            <form method="post" action="/api/admin/update_img">
+                                <Flex direction="column">
+                                    <label htmlFor="id">Id:</label>
+                                    <TextField.Root type="number" id="id" name="id" required/>
+                                    <label htmlFor="thumb">Thumb:</label>
+                                    <TextField.Root id="thumb" name="thumb" required/>
+                                    <label htmlFor="main">Main:</label>
+                                    <TextField.Root id="main" name="main" required/>
+                                    <Button variant="classic" type="submit" mt="4">Update Image</Button>
+                                </Flex>
+                            </form>
+                        </Card>
                     </Flex>
                 </Flex>
             </Box>
