@@ -70,13 +70,11 @@ app.post("/api/login", async (req, res) => {
     req.session.regenerate(err => {
         if (err) return res.sendStatus(500);
         req.session.userId = userId;
-        console.log(unixTime(),userId)
         updateLoginTime.run(unixTime(),userId);
 
         req.session.save((err) => {
             if (err) return res.sendStatus(500);
             res.redirect(303, '/home');
-            console.log(req.session)
         });
     });
 });
