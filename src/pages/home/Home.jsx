@@ -18,6 +18,7 @@ function Home(props) {
         fetch('/api/games/').then(async r => {
             let allGames = await r.json();
             setGames(allGames.filter(g=>!g.isDev));
+            setDevGames(allGames.filter(g=>g.isDev));
         })
     }, []);
 
@@ -80,16 +81,15 @@ function Home(props) {
                                 ))
                             }
                         </Flex>
-                        <Separator my="6" size="4" />
+                        {devGames.length>0&&(<><Separator my="6" size="4" />
                         <Text weight="bold" size="5" align="center" style={{width:"100%"}} as="div">Dev Games</Text>
                         <Text size="1" align="center" style={{width:"100%"}} as="div" mb="4">Experimental games under<br/> active development</Text>
                         <Flex direction="column">
-                            {games&&
-                                games.map((game,index) =>(
+                            {devGames.map((game,index) =>(
                                     <GameItem key={index} id={game.id} name={game.name} img={game.thumbImg}/>
                                 ))
                             }
-                        </Flex>
+                        </Flex></>)}
                     </div>
                     <Flex direction="column" style={{marginTop:"auto"}} px={"2"} gap={"2"}>
                         <Button color={"gray"} variant="surface" onClick={changePassword}>Change Password</Button>
