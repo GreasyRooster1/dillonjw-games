@@ -1,18 +1,28 @@
-import React, {useEffect} from 'react';
+import React, {useEffect, useState} from 'react';
 import { useNavigate } from "react-router";
 import Background from "../../login/Background.jsx";
 import styles from "./admin.module.css";
 import {Box, Button, Card, Flex, Separator, Text, TextArea, TextField, RadioCards} from "@radix-ui/themes";
+import Timestamp from "../../TimeStamp.jsx";
 
 
 function Admin(props) {
     const navigate = useNavigate();
+
+    const [users,setUsers] = useState([]);
+
     useEffect(() => {
         console.log(props.user)
         if(props.user.role !== "admin") {
             navigate("/home", { replace: true });
         }
     },[props.user]);
+
+    const getUsers = () => {
+        fetch('/api/admin/get_all_users').then(async r => {
+            setUsers(await r.json());
+        })
+    }
 
     return (
         <>
@@ -23,7 +33,7 @@ function Admin(props) {
                     <Text size="9" weight="bold">Admin Console</Text>
                 </Flex>
                 <Separator size="4"/>
-                <Flex mt="5" gap="4">
+                <Flex my="5" gap="4">
                     <Card>
                         <Text size="4" weight="bold">Create Game</Text>
                         <form method="post" action="/api/admin/new_game">
@@ -133,6 +143,22 @@ function Admin(props) {
                             </form>
                         </Card>
                     </Flex>
+
+                </Flex>
+                <Flex direction="column" gap="4" align="center">
+                    <Card style={{minWidth:"540px",width:"50%"}}>
+                        <Flex direction="column" >
+                            <Text size="4" weight="bold">View Users</Text>
+                            <div>
+                                {users&&users.map((user,i) =>
+                                    <Card>
+                                        {user.id} - <strong>{user.username}</strong> ({user.role}) | join: <Timestamp unix={user.dateCreated}/> | seen: <Timestamp unix={user.dateLastLogin}/> | pu:{user.forcePasswordUpdate}
+                                    </Card>
+                                )}
+                            </div>
+                            <Button onClick={getUsers}>Load Users</Button>
+                        </Flex>
+                    </Card>
                 </Flex>
             </Box>
         </>

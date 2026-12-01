@@ -81,7 +81,7 @@ function Home(props) {
                                 ))
                             }
                         </Flex>
-                        {devGames.length>0&&(<><Separator my="6" size="4" />
+                        {devGames&&devGames.length>0&&(<><Separator my="6" size="4" />
                         <Text weight="bold" size="5" align="center" style={{width:"100%"}} as="div">Dev Games</Text>
                         <Text size="1" align="center" style={{width:"100%"}} as="div" mb="4">Experimental games under<br/> active development</Text>
                         <Flex direction="column">
