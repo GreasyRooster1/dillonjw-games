@@ -14,11 +14,13 @@ db.exec(`
     dateLastUpdate TEXT NOT NULL,
     dateCreated TEXT NOT NULL,
     featured INTEGER NOT NULL DEFAULT 0,
+    isDev INTEGER NOT NULL DEFAULT 0,
     data TEXT NOT NULL
-  )
+  );
+    ALTER TABLE games ADD COLUMN isDev INTEGER NOT NULL DEFAULT 0;
 `);
 
-const getAllGames = db.prepare('SELECT id,name,desc,runtimeEnv,img,thumbImg,version,dateLastUpdate,dateCreated,featured FROM games');
+const getAllGames = db.prepare('SELECT id,name,desc,runtimeEnv,img,thumbImg,version,dateLastUpdate,dateCreated,featured,isDev FROM games');
 const getGameById = db.prepare('SELECT * FROM games WHERE id = ?');
 
 router.get('/', (req, res) => {
