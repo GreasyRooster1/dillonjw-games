@@ -37,7 +37,7 @@ router.use(checkAdmin);
 
 router.post('/new_game', (req, res) => {
 
-    postGame.run(req.body.name,req.body.desc,req.body.runtime,"/protected/placeholder.png","/protected/placeholder.png","V1.0",unixTime(),unixTime(),req.body.data);
+    postGame.run(req.body.name,req.body.desc,req.body.runtime,"/protected/placeholder.png","/protected/placeholderThumb.png","V1.0",unixTime(),unixTime(),req.body.data);
     res.sendStatus(204);
 });
 
