@@ -17,8 +17,8 @@ db.exec(`
     isDev INTEGER NOT NULL DEFAULT 0,
     data TEXT NOT NULL
   );
-    ALTER TABLE games ADD COLUMN isDev INTEGER NOT NULL DEFAULT 0;
 `);
+try{db.exec("ALTER TABLE games ADD COLUMN isDev INTEGER NOT NULL DEFAULT 0 ;")}catch(e){}
 
 const getAllGames = db.prepare('SELECT id,name,desc,runtimeEnv,img,thumbImg,version,dateLastUpdate,dateCreated,featured,isDev FROM games');
 const getGameById = db.prepare('SELECT * FROM games WHERE id = ?');

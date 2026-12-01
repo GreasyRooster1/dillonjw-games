@@ -11,11 +11,13 @@ import BackgroundSubtle from "../../login/BackgroundSubtle.jsx";
 function Home(props) {
 
     const [games,setGames] = React.useState(null);
+    const [devGames,setDevGames] = React.useState(null);
     const navigate = useNavigate();
 
     useEffect(() => {
         fetch('/api/games/').then(async r => {
-            setGames(await r.json());
+            let allGames = await r.json();
+            setGames(allGames.filter(g=>!g.isDev));
         })
     }, []);
 

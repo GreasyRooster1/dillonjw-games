@@ -78,6 +78,18 @@ function Admin(props) {
                                     <TextField.Root id="version" name="version" required/>
                                     <label htmlFor="data">Code:</label>
                                     <TextArea id="data" name="data" style={{minHeight:"320px"}} required/>
+                                    <RadioCards.Root name="is_dev" id="is_dev" defaultValue="release" my="4" columns={{ initial: "1", sm: "3" }}>
+                                        <RadioCards.Item value="release">
+                                            <Flex direction="column" width="100%">
+                                                <Text weight="bold">Release</Text>
+                                            </Flex>
+                                        </RadioCards.Item>
+                                        <RadioCards.Item value="dev">
+                                            <Flex direction="column" width="100%">
+                                                <Text weight="bold">Dev</Text>
+                                            </Flex>
+                                        </RadioCards.Item>
+                                    </RadioCards.Root>
                                     <Button variant="classic" type="submit" mt="4">Update Game</Button>
                                 </Flex>
                             </form>
