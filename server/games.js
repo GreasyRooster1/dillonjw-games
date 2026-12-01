@@ -35,10 +35,11 @@ router.get('/single', (req, res) => {
 router.get('/runtime', (req, res) => {
     let id = req.query.id;
     let game = getGameById.get(Number(id));
+    console.log(game);
     if(game.runtimeEnv==="p5js"){
-        p5jsRuntime(game);
+        p5jsRuntime(res,game);
     }else if(game.runtimeEnv==="p5js_raw"){
-        p5jsRawRuntime(game);
+        p5jsRawRuntime(res,game);
     }else{
         res.sendStatus(404);
     }

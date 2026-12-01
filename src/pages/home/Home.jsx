@@ -3,7 +3,6 @@ import Background from "../../login/Background.jsx";
 import {Box, Button, Card, Flex, Grid, Separator, Text, TextField} from "@radix-ui/themes";
 import styles from "./home.module.css";
 import GameCard from "./GameCard.jsx";
-import bloons from "/src/assets/bloons1.png"
 import GameItem from "./GameItem.jsx";
 import {useNavigate} from "react-router";
 import FeaturedCard from "./FeaturedCard.jsx";
