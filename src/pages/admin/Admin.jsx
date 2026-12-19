@@ -4,6 +4,7 @@ import Background from "../../login/Background.jsx";
 import styles from "./admin.module.css";
 import {Box, Button, Card, Flex, Separator, Text, TextArea, TextField, RadioCards} from "@radix-ui/themes";
 import Timestamp from "../../TimeStamp.jsx";
+import UserItem from "./UserItem.jsx";
 
 
 function Admin(props) {
@@ -151,9 +152,7 @@ function Admin(props) {
                             <Text size="4" weight="bold">View Users</Text>
                             <div>
                                 {users&&users.map((user,i) =>
-                                    <Card>
-                                        {user.id} - <strong>{user.username}</strong> ({user.role}) | join: <Timestamp unix={user.dateCreated}/> | seen: <Timestamp unix={user.dateLastLogin}/> | pu:{user.forcePasswordUpdate}
-                                    </Card>
+                                    <UserItem user={user} key={i} userId={i}/>
                                 )}
                             </div>
                             <Button onClick={getUsers}>Load Users</Button>

@@ -19,6 +19,7 @@ const newUser = db.prepare(`
 const updateGame = db.prepare('UPDATE games SET data = ?, dateLastUpdate = ?, version=?, isDev=? WHERE id = ?');
 const changeImg = db.prepare('UPDATE games SET img = ?, thumbImg = ? WHERE id = ?');
 const featureGame = db.prepare('UPDATE games SET featured = ? WHERE id = ?');
+const changeUserRole = db.prepare('UPDATE users SET role = ? WHERE id = ?');
 const getRole = db.prepare("SELECT role FROM users where id = ?");
 const getAllUsers = db.prepare('SELECT id,username,forcePasswordUpdate,dateCreated,dateLastLogin,role FROM users');
 
@@ -72,6 +73,12 @@ router.post('/feature_game', (req, res) => {
 
     res.sendStatus(204);
 });
+
+router.post('/change_user_role', (req, res) => {
+    changeUserRole.run(req.query.role, req.query.id)
+    res.sendStatus(204);
+});
+
 
 
 export default router;
