@@ -75,10 +75,10 @@ function Home(props) {
                     <div>
                         <Text weight="bold" size="5" align="center" style={{width:"100%"}} as="div" mb="4">All Games</Text>
                         <Flex direction="column">
-                            {games&&
+                            {games?
                                 games.map((game,index) =>(
                                     <GameItem key={index} id={game.id} name={game.name} img={game.thumbImg}/>
-                                ))
+                                )):""
                             }
                         </Flex>
                         {devGames&&devGames.length>0&&(<><Separator my="6" size="4" />
@@ -114,12 +114,15 @@ function Home(props) {
                         ):(
                             <>
                             <Flex justify="center" align="center" height="60vh" width="100%" gap="5">
-                                {games&&
+                                {games?
                                     games.map((game,index) =>(
                                         <>
-                                            {game.featured&&<FeaturedCard key={index} id={game.id} title={game.name} desc={game.desc} img={game.img} dateCreated={game.dateCreated} dateLastUpdated={game.dateLastUpdated}/>}
+                                            {game.featured?
+                                                <FeaturedCard key={index} id={game.id} title={game.name} desc={game.desc} img={game.img} dateCreated={game.dateCreated} dateLastUpdated={game.dateLastUpdated}/>
+                                                :"No featured games yet!"
+                                            }
                                         </>
-                                    ))
+                                    )):""
                                 }
                             </Flex>
                             <Separator my="6" size="4" />
