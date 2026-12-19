@@ -10,7 +10,7 @@ function UserItem(props) {
             id: id,
             role: prompt("what role?"),
         });
-        fetch(`/api/admin/change_user_role${params}`,{
+        fetch(`/api/admin/change_user_role?${params}`,{
             method: 'POST',
         }).then(async r => {
             alert("done!")
