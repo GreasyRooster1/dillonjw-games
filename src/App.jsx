@@ -1,6 +1,6 @@
 
 import './App.css'
-import {BrowserRouter, Route, Routes} from "react-router";
+import {BrowserRouter, Navigate, Route, Routes} from "react-router";
 import Home from "./pages/home/Home.jsx";
 import Admin from "./pages/admin/Admin.jsx";
 import Background from "./login/Background.jsx";
@@ -28,6 +28,7 @@ function App() {
     return (
       <BrowserRouter>
           <Routes>
+              <Route path="/" element={<Navigate to="/home" replace />} />
               <Route path="/home" element={<Home user={user} reloadUser={reloadUser}/>} />
               <Route path="/admin" element={<Admin user={user}/>} />
               <Route path="/game/:id" element={<Game/>} />
