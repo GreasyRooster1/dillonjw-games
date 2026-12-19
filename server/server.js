@@ -8,6 +8,7 @@ import {checkCredentials} from "./user.js";
 import gamesRoutes from "./games.js";
 import userRoutes from "./user.js";
 import adminRoutes from "./admin.js";
+import recruiterRoutes from "./recruiter.js";
 import {DatabaseSync} from "node:sqlite";
 import {db} from "./db.js";
 import {unixTime} from "./util.js";
@@ -94,6 +95,7 @@ app.use((req, res, next) => {
 
 app.use("/api/users",userRoutes);
 app.use("/api/games",gamesRoutes);
+app.use("/api/recruiter",recruiterRoutes);
 app.use("/api/admin",adminRoutes);
 
 

@@ -70,7 +70,7 @@ function Admin(props) {
                     <Flex direction="column" gap="4">
                         <Card>
                             <Text size="4" weight="bold">Create User</Text>
-                            <form method="post" action="/api/admin/new_user">
+                            <form method="post" action="/api/recruiter/new_user">
                                 <Flex direction="column">
                                     <label htmlFor="username">Username:</label>
                                     <TextField.Root id="username" name="username" required/>

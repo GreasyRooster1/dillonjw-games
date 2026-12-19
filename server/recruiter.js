@@ -18,7 +18,7 @@ const checkRecruiter = (req, res, next) => {
         return res.status(401).send('Unauthorized');
     }
     let role = getRole.get(req.session.userId).role;
-    if(role==="recruiter") {
+    if(role==="recruiter"||role==="admin") {
         next();
     }else{
         return res.status(401).send('Unauthorized');

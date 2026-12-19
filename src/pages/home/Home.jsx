@@ -43,6 +43,17 @@ function Home(props) {
         });
     }
 
+    const createUser = ()=>{
+        const formData = new FormData();
+        formData.append('username', prompt("Enter the name of the new user:"));
+        fetch(`/api/recruiter/new_user`, {
+            method: "POST",
+            body: formData,
+        }).then(async r => {
+            alert("done!")
+        });
+    }
+
     if(props.user.forcePasswordUpdate===1){
         return (
             <>
@@ -94,6 +105,7 @@ function Home(props) {
                     <Flex direction="column" style={{marginTop:"auto"}} px={"2"} gap={"2"}>
                         <Button color={"gray"} variant="surface" onClick={changePassword}>Change Password</Button>
                         <Button variant="surface" onClick={logout}>Logout</Button>
+                        {props.user.role==="recruiter"&&<Button color="cyan" variant="surface" onClick={createUser}>Create User</Button>}
                         {props.user.role==="admin"&&<Button color="cyan" variant="surface" onClick={redirectAdmin}>Admin Console</Button>}
                     </Flex>
                 </Card>
