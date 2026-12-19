@@ -14,12 +14,16 @@ db.exec(`
     forcePasswordUpdate INT NOT NULL DEFAULT 0,
     dateCreated INTEGER NOT NULL,
     dateLastLogin INTEGER,
-    role TEXT NOT NULL DEFAULT 'user'
+    role TEXT NOT NULL DEFAULT 'user',
+    recruitedBy INTEGER NOT NULL DEFAULT 0,
+    isActive INTEGER NOT NULL DEFAULT 1
   );
   INSERT INTO users (id, username, password, forcePasswordUpdate,dateCreated,dateLastLogin,role)
   VALUES (0, 'admin', '${await bcrypt.hash("password", SALT_ROUNDS)}',1,${SERVER_CREATION_DATE},null,'admin')
   ON CONFLICT DO NOTHING;
 `);
+try{db.exec("ALTER TABLE users ADD COLUMN recruitedBy INTEGER NOT NULL DEFAULT 0;")}catch(e){}
+try{db.exec("ALTER TABLE users ADD COLUMN isActive INTEGER NOT NULL DEFAULT 1;")}catch(e){}
 
 const findUser = db.prepare('SELECT * FROM users WHERE id = ? LIMIT 1');
 const updatePassword = db.prepare('UPDATE users SET password = ? WHERE id = ?');

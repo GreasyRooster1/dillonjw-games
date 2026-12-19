@@ -11,11 +11,6 @@ const postGame = db.prepare(`
     VALUES (?,?,?,?,?,?,?,?,?)
     ON CONFLICT DO NOTHING
 `);
-const newUser = db.prepare(`
-    INSERT INTO users (username, password, forcePasswordUpdate,dateCreated,dateLastLogin,role)
-    VALUES (?, '${await bcrypt.hash("password", SALT_ROUNDS)}',1,?,null,'user')
-    ON CONFLICT DO NOTHING;
-`);
 const updateGame = db.prepare('UPDATE games SET data = ?, dateLastUpdate = ?, version=?, isDev=? WHERE id = ?');
 const changeImg = db.prepare('UPDATE games SET img = ?, thumbImg = ? WHERE id = ?');
 const featureGame = db.prepare('UPDATE games SET featured = ? WHERE id = ?');
@@ -41,12 +36,6 @@ router.use(checkAdmin);
 router.post('/new_game', (req, res) => {
 
     postGame.run(req.body.name,req.body.desc,req.body.runtime,"/protected/placeholder.png","/protected/placeholderThumb.png","V1.0",unixTime(),unixTime(),req.body.data);
-    res.sendStatus(204);
-});
-
-
-router.post('/new_user', (req, res) => {
-    newUser.run(req.body.username, unixTime())
     res.sendStatus(204);
 });
 
