@@ -44,12 +44,13 @@ function Home(props) {
     }
 
     const createUser = ()=>{
-        const formData = new FormData();
+        const formData = new URLSearchParams();
+        formData.append('username', prompt("Enter the name of the new user:"));
         fetch(`/api/recruiter/new_user`, {
             method: "POST",
-            body: "username="+prompt("Enter the name of the new user:"),
+            body: formData,
         }).then(async r => {
-            alert("done!")
+
         });
     }
 
