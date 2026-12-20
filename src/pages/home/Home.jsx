@@ -134,7 +134,7 @@ function Home(props) {
                                                 :""
                                             }
                                         </>
-                                    )):"No featured games yet!fi"
+                                    )):"No featured games yet!"
                                 }
                             </Flex>
                             <Separator my="6" size="4" />
