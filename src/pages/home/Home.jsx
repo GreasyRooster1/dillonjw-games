@@ -131,10 +131,10 @@ function Home(props) {
                                         <>
                                             {game.featured?
                                                 <FeaturedCard key={index} id={game.id} title={game.name} desc={game.desc} img={game.img} dateCreated={game.dateCreated} dateLastUpdated={game.dateLastUpdated}/>
-                                                :"No featured games yet!"
+                                                :""
                                             }
                                         </>
-                                    )):""
+                                    )):"No featured games yet!fi"
                                 }
                             </Flex>
                             <Separator my="6" size="4" />
